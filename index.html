@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>听见深蓝</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#exhibit-main">跳到主内容</a>
+
+  <!-- 顶部清透导航 -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand-btn" id="btn-back-cover" aria-label="哈工程水声，返回封面">
+        <svg class="brand-wave" width="18" height="16" viewBox="0 0 18 16" fill="none" aria-hidden="true">
+          <rect x="1" y="6" width="1.8" height="4" rx="0.9" fill="currentColor" opacity="0.72"/>
+          <rect x="4.8" y="3" width="1.8" height="10" rx="0.9" fill="currentColor"/>
+          <rect x="8.6" y="1" width="1.8" height="14" rx="0.9" fill="currentColor"/>
+          <rect x="12.4" y="4" width="1.8" height="8" rx="0.9" fill="currentColor"/>
+          <rect x="16.2" y="6" width="1.8" height="4" rx="0.9" fill="currentColor" opacity="0.72"/>
+        </svg>
+        <span class="brand-name">哈工程水声</span>
+      </button>
+
+      <div class="header-right">
+        <nav class="chapter-nav" aria-label="章节导航">
+          <button type="button" class="nav-tab" data-chapter="1" aria-controls="panel-1">听海</button>
+          <button type="button" class="nav-tab" data-chapter="2" aria-controls="panel-2">声速</button>
+          <button type="button" class="nav-tab" data-chapter="3" aria-controls="panel-3">测深</button>
+          <button type="button" class="nav-tab" data-chapter="4" aria-controls="panel-4">船噪</button>
+        </nav>
+
+        <div class="header-tools">
+          <button
+            type="button"
+            class="icon-btn"
+            id="btn-mute"
+            aria-pressed="false"
+            aria-label="切换静音"
+            title="切换静音"
+          >
+            <svg class="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg class="icon-sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+
+          <div class="menu-anchor">
+            <button
+              type="button"
+              class="icon-btn"
+              id="btn-menu"
+              aria-expanded="false"
+              aria-controls="header-menu"
+              aria-label="更多与设置"
+              title="更多与设置"
+            >
+              <svg class="icon-more-desktop" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="8" x2="20" y2="8"></line>
+                <line x1="4" y1="16" x2="20" y2="16"></line>
+                <circle cx="9" cy="8" r="2" fill="currentColor"></circle>
+                <circle cx="15" cy="16" r="2" fill="currentColor"></circle>
+              </svg>
+              <svg class="icon-menu-mobile" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                <line x1="4" y1="8" x2="20" y2="8"></line>
+                <line x1="4" y1="16" x2="20" y2="16"></line>
+              </svg>
+            </button>
+
+            <div class="header-menu" id="header-menu" hidden>
+              <div class="menu-chapters" role="group" aria-label="章节跳转">
+                <button type="button" class="menu-item menu-chapter-btn" data-chapter="1">听海</button>
+                <button type="button" class="menu-item menu-chapter-btn" data-chapter="2">声速</button>
+                <button type="button" class="menu-item menu-chapter-btn" data-chapter="3">测深</button>
+                <button type="button" class="menu-item menu-chapter-btn" data-chapter="4">船噪</button>
+              </div>
+              <div class="menu-divider menu-mobile-only" aria-hidden="true"></div>
+              <button type="button" class="menu-item menu-toggle-item" id="btn-motion" aria-pressed="false">
+                <span>减少动态</span>
+                <span class="menu-state" id="motion-label">关</span>
+              </button>
+              <a class="menu-item menu-link-item" href="#about-work" id="menu-about-link">关于作品</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 全屏沉浸封面 -->
+  <section class="hero" id="cover" aria-label="听见深蓝封面">
+    <div class="hero-media" aria-hidden="true">
+      <img
+        src="./reference/whale.png"
+        alt="深蓝海水中的座头鲸，海面透下清亮光束"
+        class="hero-img"
+      >
+      <div class="hero-scrim"></div>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <h1 class="hero-title">听见深蓝</h1>
+        <p class="hero-lead">闭上眼，海有多深？</p>
+        <div class="hero-cta-wrap">
+          <button type="button" class="hero-play-btn" id="btn-start">
+            <svg width="13" height="15" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true">
+              <path d="M1.6 1.3C0.9 0.9 0 1.4 0 2.2v10.6c0 0.8 0.9 1.3 1.6 0.9l9.7-5.3c0.7-0.4 0.7-1.4 0-1.8L1.6 1.3z"/>
+            </svg>
+            <span>开始聆听</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="hero-earphone">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+          <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path>
+          <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+        </svg>
+        <span>建议佩戴耳机</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 四章主体验区 -->
+  <main class="exhibit-main" id="exhibit-main">
+
+    <!-- ==================== 01 听海 ==================== -->
+    <section class="chapter-panel is-active" id="panel-1" data-chapter="1" aria-labelledby="title-1">
+      <header class="chapter-head">
+        <p class="chapter-kicker">01 · 听海</p>
+        <h2 id="title-1">海里有谁</h2>
+        <p class="chapter-intro">切换声音，看看波形有什么不同。</p>
+      </header>
+
+      <div class="chapter-stage">
+        <div class="player-top-bar">
+          <div class="segmented" role="tablist" aria-label="选择水下声音">
+            <button type="button" class="seg-btn is-selected" role="tab" aria-selected="true" data-sound="whale">鲸声</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-sound="rain">雨落海面</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-sound="ship">船声</button>
+          </div>
+          <span class="time-readout" id="c1-time-readout">0.00 / 6.40 s</span>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="c1-wave-canvas" class="stage-canvas canvas-wave" width="900" height="220" aria-label="水下声音波形"></canvas>
+        </div>
+
+        <div class="player-bar">
+          <div class="player-actions">
+            <button type="button" class="pill-primary" id="c1-play-btn">
+              <svg class="btn-icon icon-play" width="12" height="14" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true">
+                <path d="M1.6 1.3C0.9 0.9 0 1.4 0 2.2v10.6c0 0.8 0.9 1.3 1.6 0.9l9.7-5.3c0.7-0.4 0.7-1.4 0-1.8L1.6 1.3z"/>
+              </svg>
+              <svg class="btn-icon icon-pause" width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true">
+                <rect x="1" y="1" width="3.4" height="12" rx="1"></rect>
+                <rect x="7.6" y="1" width="3.4" height="12" rx="1"></rect>
+              </svg>
+              <span id="c1-play-label">播放</span>
+            </button>
+            <button type="button" class="pill-subtle" id="c1-replay-btn">重播</button>
+          </div>
+          <span class="synth-note">声音为合成演示</span>
+        </div>
+
+        <p class="sensory-line" id="c1-desc-text">缓慢起伏的柔和长音，分三段滑升又回落，宽阔而有呼吸感。</p>
+        <p class="sr-only" id="c1-live-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <footer class="chapter-foot">
+        <p class="takeaway">水听器能把水中的声压变化转成电信号。</p>
+        <div class="foot-nav">
+          <button type="button" class="nav-link-btn is-next" data-goto="2">声速对比 →</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== 02 声速 ==================== -->
+    <section class="chapter-panel" id="panel-2" data-chapter="2" aria-labelledby="title-2" hidden>
+      <header class="chapter-head">
+        <p class="chapter-kicker">02 · 声速</p>
+        <h2 id="title-2">声音赛跑</h2>
+        <p class="chapter-intro">同样的距离，声音在水里和空气里，哪边先到？</p>
+      </header>
+
+      <div class="chapter-stage">
+        <div class="metric-pair" aria-label="双介质抵达时间对比">
+          <div class="metric-col is-water">
+            <span class="metric-label">海水中 · 1500 m/s</span>
+            <strong class="metric-value" id="c2-water-time">—</strong>
+            <span class="metric-sub" id="c2-water-sub">待出发</span>
+          </div>
+          <div class="metric-col is-air">
+            <span class="metric-label">空气中 · 340 m/s</span>
+            <strong class="metric-value" id="c2-air-time">—</strong>
+            <span class="metric-sub" id="c2-air-sub">待出发</span>
+          </div>
+          <div class="metric-col is-clock">
+            <span class="metric-label">实时计时</span>
+            <strong class="metric-value" id="c2-clock-readout">0.00 s</strong>
+            <span class="metric-sub" id="c2-distance-sub">当前 510 米</span>
+          </div>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="c2-race-canvas" class="stage-canvas canvas-race" width="900" height="200" aria-label="海水与空气声波传播对比"></canvas>
+        </div>
+
+        <div class="action-strip">
+          <div class="action-group">
+            <button type="button" class="pill-primary" id="c2-start-btn">同时出发</button>
+            <button type="button" class="pill-subtle" id="c2-reset-btn">重置</button>
+          </div>
+          <div class="guess-inline" role="group" aria-label="先猜谁先到">
+            <span class="inline-label">先猜一下</span>
+            <button type="button" class="chip-pill" data-race-guess="water">水中先到</button>
+            <button type="button" class="chip-pill" data-race-guess="air">空气先到</button>
+          </div>
+        </div>
+
+        <p class="status-line" id="c2-live-status" role="status" aria-live="polite">
+          点击「同时出发」，波前抵达右侧接收端时发声。
+        </p>
+
+        <div class="slider-block">
+          <div class="slider-head">
+            <label for="c2-distance-slider">传播距离</label>
+            <span class="time-readout" id="c2-distance-value">510 米</span>
+          </div>
+          <input type="range" class="clean-slider" id="c2-distance-slider" min="170" max="1700" step="10" value="510">
+          <div class="preset-strip" aria-label="常用距离">
+            <button type="button" class="chip-pill" data-dist="340">340 米</button>
+            <button type="button" class="chip-pill is-selected" data-dist="510">510 米</button>
+            <button type="button" class="chip-pill" data-dist="1020">1020 米</button>
+            <button type="button" class="chip-pill" data-dist="1500">1500 米</button>
+          </div>
+        </div>
+
+        <details class="quiet-disclosure">
+          <summary>计算原理与模型前提</summary>
+          <p>抵达时间 = 距离 ÷ 声速。这里采用常见近似值：海水 1500 m/s、空气 340 m/s，忽略温度、盐度与水压变化。</p>
+        </details>
+      </div>
+
+      <footer class="chapter-foot">
+        <p class="takeaway" id="c2-takeaway"></p>
+        <div class="foot-nav">
+          <button type="button" class="nav-link-btn" data-goto="1">← 听海</button>
+          <button type="button" class="nav-link-btn is-next" data-goto="3">用回声画海底 →</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== 03 测深 ==================== -->
+    <section class="chapter-panel" id="panel-3" data-chapter="3" aria-labelledby="title-3" hidden>
+      <header class="chapter-head">
+        <p class="chapter-kicker">03 · 测深</p>
+        <h2 id="title-3">用回声画海底</h2>
+        <p class="chapter-intro">发出一声短响，等它从海底回来。</p>
+      </header>
+
+      <div class="chapter-stage">
+        <div class="action-strip">
+          <div class="action-group">
+            <button type="button" class="pill-primary" id="c3-ping-first-btn">测第 1 个点</button>
+            <button type="button" class="pill-accent" id="c3-scan-btn" disabled>扫完测线</button>
+            <button type="button" class="pill-subtle" id="c3-skip-btn">跳过动画</button>
+            <button type="button" class="pill-subtle" id="c3-reset-btn">重测</button>
+          </div>
+          <span class="time-readout" id="c3-progress-readout">0 / 9</span>
+        </div>
+
+        <!-- 第 1 点猜深问答（未答时紧凑单条，答完自动收起） -->
+        <div class="inline-quiz" id="c3-quiz-box" hidden>
+          <p class="inline-quiz-q">往返 <strong>0.60 秒</strong>（声速 1500 m/s），水深是多少？</p>
+          <div class="inline-quiz-actions">
+            <button type="button" class="chip-pill chip-lg" data-depth-guess="450">450 米</button>
+            <button type="button" class="chip-pill chip-lg" data-depth-guess="900">900 米</button>
+          </div>
+        </div>
+
+        <p class="status-line" id="c3-live-status" role="status" aria-live="polite">
+          先测第 1 个点，听发声与回声之间的停顿。
+        </p>
+
+        <div class="stage-meta-row">
+          <span class="meta-soft" id="c3-echo-label">准备测绘第 1 个点</span>
+          <span class="time-readout" id="c3-formula-readout">d = c × t ÷ 2</span>
+        </div>
+
+        <div class="canvas-stage canvas-stage-ocean">
+          <canvas id="c3-profile-canvas" class="stage-canvas canvas-profile" width="900" height="268" aria-label="海底回声测深剖面图"></canvas>
+        </div>
+
+        <div class="canvas-stage canvas-stage-echo">
+          <canvas id="c3-echo-canvas" class="stage-canvas canvas-echo" width="900" height="72" aria-label="单点发射与回声时间轴"></canvas>
+        </div>
+
+        <div class="station-bar" id="c3-station-bar" aria-label="重听已测站点" hidden>
+          <span class="inline-label">重听测点</span>
+          <div class="station-list" id="c3-station-list"></div>
+        </div>
+
+        <!-- 测绘完成后的校史注记 -->
+        <aside class="story-note" id="c3-history-note" hidden>
+          <h3>从一条线，到一片海底</h3>
+          <p>
+            刚刚演示的是单点垂直测深，船走过只能连出一条剖面线。哈尔滨工程大学水声工程学院曾研制出我国第一型条带测深仪，把单束声波扩展成扇面波束，船走过一次就能扫出一整片海底地形带。
+          </p>
+          <details class="quiet-disclosure">
+            <summary>参考出处</summary>
+            <p class="source-inline">
+              <a href="https://uae.hrbeu.edu.cn/kxyj/kygk.htm" target="_blank" rel="noopener noreferrer">哈工程水声工程学院科研概况</a>
+              <span aria-hidden="true"> · </span>
+              <a href="https://www.ngdc.noaa.gov/mgg/fliers/84mgg18.html" target="_blank" rel="noopener noreferrer">NOAA 双程回声测深原理</a>
+            </p>
+          </details>
+        </aside>
+
+        <details class="quiet-disclosure">
+          <summary>测深模型前提</summary>
+          <p>收发点位于水面、声速恒定 1500 m/s、声波垂直往返，使用示例虚构测线；忽略海水温盐深变化与多途反射。</p>
+        </details>
+      </div>
+
+      <footer class="chapter-foot">
+        <p class="takeaway">水深是声音往返路程的一半。</p>
+        <div class="foot-nav">
+          <button type="button" class="nav-link-btn" data-goto="2">← 声速对比</button>
+          <button type="button" class="nav-link-btn is-next" data-goto="4">鲸声去哪了 →</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== 04 船噪 ==================== -->
+    <section class="chapter-panel" id="panel-4" data-chapter="4" aria-labelledby="title-4" hidden>
+      <header class="chapter-head">
+        <p class="chapter-kicker">04 · 船噪</p>
+        <h2 id="title-4">鲸声去哪了</h2>
+        <p class="chapter-intro">调高船噪，再切换到「只听鲸声」。</p>
+      </header>
+
+      <div class="chapter-stage">
+        <div class="action-strip">
+          <div class="action-group">
+            <button type="button" class="pill-primary" id="c4-play-btn">
+              <svg class="btn-icon icon-play" width="12" height="14" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true">
+                <path d="M1.6 1.3C0.9 0.9 0 1.4 0 2.2v10.6c0 0.8 0.9 1.3 1.6 0.9l9.7-5.3c0.7-0.4 0.7-1.4 0-1.8L1.6 1.3z"/>
+              </svg>
+              <svg class="btn-icon icon-pause" width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true">
+                <rect x="1" y="1" width="3.4" height="12" rx="1"></rect>
+                <rect x="7.6" y="1" width="3.4" height="12" rx="1"></rect>
+              </svg>
+              <span id="c4-play-label">播放</span>
+            </button>
+            <button type="button" class="pill-warm" id="c4-solo-toggle" aria-pressed="false">只听鲸声</button>
+            <button type="button" class="pill-subtle" id="c4-solo-hold">按住只听鲸声</button>
+          </div>
+          <span class="time-readout" id="c4-time-readout">0.00 / 6.40 s</span>
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-head">
+            <label for="c4-ship-slider">船噪强度</label>
+            <span class="time-readout" id="c4-ship-value">70%</span>
+          </div>
+          <input type="range" class="clean-slider" id="c4-ship-slider" min="0" max="100" step="5" value="70">
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="c4-mix-canvas" class="stage-canvas canvas-mix" width="900" height="260" aria-label="混合波形与原始鲸声波形对照"></canvas>
+        </div>
+
+        <p class="status-line" id="c4-live-desc" role="status" aria-live="polite">
+          当前叠加 70% 船噪，点击「只听鲸声」对比。
+        </p>
+
+        <details class="quiet-disclosure">
+          <summary>关于混音比例</summary>
+          <p>上下两条波形使用完全相同的纵轴刻度。船噪滑杆仅表示演示混音的相对强弱，不代表海洋实测声压级、动物听力或生态阈值。</p>
+        </details>
+
+        <!-- 结尾轻思考 -->
+        <div class="ending-quiz" id="c4-ending-quiz">
+          <h3>如果分享这段声音，哪种介绍最准确？</h3>
+          <div class="ending-options" role="radiogroup" aria-label="选择最准确的声音说明">
+            <button type="button" class="ending-opt" data-ending-opt="A">
+              <span class="opt-key">A</span>
+              <span>实录一段深海座头鲸被货轮吓到、彻底停止鸣叫的现场音频</span>
+            </button>
+            <button type="button" class="ending-opt" data-ending-opt="B">
+              <span class="opt-key">B</span>
+              <span>把真实水听器录到的鲸声和真实船声叠在一起做的混音</span>
+            </button>
+            <button type="button" class="ending-opt" data-ending-opt="C">
+              <span class="opt-key">C</span>
+              <span>用合成的鲸声与船声，演示水下噪声遮蔽目标声的现象</span>
+            </button>
+            <button type="button" class="ending-opt" data-ending-opt="D">
+              <span class="opt-key">D</span>
+              <span>根据实测海洋声压级，证明船噪已超过鲸类听力安全阈值</span>
+            </button>
+          </div>
+
+          <p class="ending-feedback" id="c4-ending-feedback" hidden aria-live="polite"></p>
+
+          <details class="quiet-disclosure">
+            <summary>分辨三种声音：录音、混音与合成</summary>
+            <dl class="term-list">
+              <div>
+                <dt>录音</dt>
+                <dd>水听器在真实水域采集的原始声信号，分享时应交代来源与是否剪辑。</dd>
+              </div>
+              <div>
+                <dt>混音</dt>
+                <dd>把多段声音按比例叠加，用于对照噪声遮蔽等现象，需说明经过叠加。</dd>
+              </div>
+              <div>
+                <dt>合成</dt>
+                <dd>按声学特征生成的演示音频（本页全部如此），适合原理演示，不能冒充野外实录。</dd>
+              </div>
+            </dl>
+          </details>
+        </div>
+      </div>
+
+      <footer class="chapter-foot">
+        <p class="takeaway">听不清，不等于鲸停止了发声。</p>
+        <div class="foot-nav">
+          <button type="button" class="nav-link-btn" data-goto="3">← 回到测深</button>
+          <button type="button" class="nav-link-btn" id="btn-replay-journey">回到封面</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- 低调单行页脚与折叠说明 -->
+  <footer class="site-footer" id="about-work">
+    <div class="footer-inner">
+      <div class="footer-bar">
+        <p class="footer-credit">哈尔滨工程大学 · 水声工程学院 学生作品</p>
+        <details class="about-disclosure" id="about-disclosure">
+          <summary>关于作品</summary>
+          <div class="about-body">
+            <p>
+              哈尔滨工程大学水声工程学院的前身，可追溯至 1953 年哈军工海军工程系设立的声纳专业，曾研制我国第一型条带测深仪。本页声音均为浏览器实时合成演示，用于呈现水声基础原理，并非野外水听器实录。
+            </p>
+            <div class="about-sources">
+              <span class="about-sources-title">参考来源</span>
+              <ul>
+                <li><a href="https://uae.hrbeu.edu.cn/xygk/xyjj.htm" target="_blank" rel="noopener noreferrer">哈工程水声工程学院简介</a></li>
+                <li><a href="https://uae.hrbeu.edu.cn/kxyj/kygk.htm" target="_blank" rel="noopener noreferrer">哈工程水声工程学院科研概况</a></li>
+                <li><a href="https://oceanservice.noaa.gov/facts/sound.html" target="_blank" rel="noopener noreferrer">NOAA 海洋声速科普</a></li>
+                <li><a href="https://www.ngdc.noaa.gov/mgg/fliers/84mgg18.html" target="_blank" rel="noopener noreferrer">NOAA 双程回声测深原理</a></li>
+                <li><a href="https://www.fisheries.noaa.gov/insight/understanding-sound-ocean" target="_blank" rel="noopener noreferrer">NOAA 海洋声音与噪声</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="./audio-engine.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>
